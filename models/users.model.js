@@ -5,6 +5,8 @@ const usersSchema = new mongoose.Schema({
     lastName: String,
     email: String,
     password: String,
-    dateCreated: {type: date, default: Date.now},
-    dateUpdated: {type: date, default: Date.now}
+    dateCreated: {type: Date, default: Date.now},
+    dateUpdated: {type: Date, default: Date.now}
 })
+
+module.exports = mongoose.model("user", usersSchema);

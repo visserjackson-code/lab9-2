@@ -1,9 +1,19 @@
 const express = require('express');
 const mongoose = require('mongoose');
+const PORT = 3001;
 
 const app = express();
 
+let usersRoutes = require("./routes/usersRoutes");
+app.use("api/users", usersRoutes);
 
+let postsRoutes = require("./routes/postsRoutes")
+app.use("api/posts", postsRoutes);
+
+
+app.listen(PORT, () => {
+    console.log(`App listening on port ${PORT}`);
+})
 
 mongoose.connect("mongodb://localhost:27017/blogApp")
 .then(() => {
@@ -12,3 +22,6 @@ mongoose.connect("mongodb://localhost:27017/blogApp")
 .catch(() => {
     console.error("Error connecting to database");
 })
+
+
+
