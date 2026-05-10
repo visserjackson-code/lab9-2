@@ -4,11 +4,13 @@ const PORT = 3001;
 
 const app = express();
 
+app.use(express.json());
+
 let usersRoutes = require("./routes/usersRoutes");
-app.use("api/users", usersRoutes);
+app.use("/api/users", usersRoutes);
 
 let postsRoutes = require("./routes/postsRoutes")
-app.use("api/posts", postsRoutes);
+app.use("/api/posts", postsRoutes);
 
 
 app.listen(PORT, () => {
