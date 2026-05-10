@@ -12,6 +12,9 @@ app.use("/api/users", usersRoutes);
 let postsRoutes = require("./routes/postsRoutes")
 app.use("/api/posts", postsRoutes);
 
+let likesRoutes = require("./routes/likesRoutes");
+app.use("/api/likes", likesRoutes);
+
 
 app.listen(PORT, () => {
     console.log(`App listening on port ${PORT}`);
